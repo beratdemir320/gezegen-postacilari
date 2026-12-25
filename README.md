@@ -18,6 +18,43 @@ javac -encoding UTF-8 -d out src/gezegenpostacilari/*.java
 java -cp out gezegenpostacilari.Main harita.txt komutlar.txt
 ```
 
+## Örnek çıktı
+
+Depodaki `harita.txt`:
+
+```text
+BOYUT 12 8
+ENERJI 20
+ROBOT 1 KIZAKLI
+ROBOT 2 PALETLI
+ROBOT 3 HAVALI
+ROBOT 4 SICRAYAN
+HARITA
+1.I.TTTT.IIH
+..IK.......H
+2.IK.IIX...H
+..I.K......H
+3...K..III.H
+.........T.H
+4.~~~~IIII.H
+..KKKK...T.H
+```
+
+`komutlar.txt` içindeki komutlar: `ILERI 6`, `SAG`, `ILERI 2`, `SOL`, `ILERI 11`
+
+Sonuç:
+
+```text
+ROBOT 1 KIZAKLI KONUM 11 1 YON E ENERJI 5 DURUM TESLIM
+ROBOT 2 PALETLI KONUM 11 3 YON E ENERJI 3 DURUM TESLIM
+ROBOT 3 HAVALI KONUM 11 6 YON E ENERJI 7 DURUM TESLIM
+ROBOT 4 SICRAYAN KONUM 1 7 YON E ENERJI 18 DURUM AKTIF
+TESLIM 3
+KALAN_ENERJI 33
+```
+
+Dört robottan üçü paketini teslim eder. 4 numaralı robot ise rampaya ulaşamaz.
+
 ## Harita sembolleri
 
 | Sembol | Zemin |
